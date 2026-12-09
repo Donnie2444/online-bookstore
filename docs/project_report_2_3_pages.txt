@@ -1,0 +1,60 @@
+Online Bookstore Management System - DBMS Project Report
+
+1. Case Study and Objective
+
+The chosen case study is an Online Bookstore Management System. The system supports the basic operations of a small bookstore: managing books, authors, publishers, categories, customers, and orders. The user interacts with the database through simple HTML forms and PHP pages. The application uses procedural PHP and mysqli to connect the web pages with a MySQL relational database.
+
+The main goal of the project is to show how an E-R schema can be translated into a relational schema and then implemented in MySQL. The web application demonstrates insert, update, delete, search, and report operations. The project includes more than six entities and contains both one-to-many and many-to-many relationships.
+
+2. Main Entities
+
+The main entities are CUSTOMER, ORDERS, BOOK, AUTHOR, CATEGORY, PUBLISHER, and USERS. CUSTOMER stores customer information such as full name, email, phone, and address. ORDERS stores each order made by a customer. BOOK stores the book title, ISBN, price, stock quantity, publication year, and publisher. AUTHOR stores author names. CATEGORY stores book category names. PUBLISHER stores publisher details. USERS stores login accounts for the web application.
+
+The project also uses relationship tables: BOOK_AUTHOR, BOOK_CATEGORY, and ORDER_ITEM. These tables are necessary because some relationships are many-to-many. A book can have many authors, and an author can write many books. A book can belong to many categories, and a category can contain many books. An order can contain many books, and a book can appear in many orders.
+
+3. Relationships
+
+The relationship between PUBLISHER and BOOK is one-to-many. One publisher can publish many books, but each book has one publisher. Therefore, publisher_id is stored as a foreign key in BOOK.
+
+The relationship between CUSTOMER and ORDERS is one-to-many. One customer can make many orders, but each order belongs to one customer. Therefore, customer_id is stored as a foreign key in ORDERS.
+
+The relationship between BOOK and AUTHOR is many-to-many. This is implemented using BOOK_AUTHOR, whose primary key is the pair (book_id, author_id). This table also contains foreign keys to BOOK and AUTHOR.
+
+The relationship between BOOK and CATEGORY is many-to-many. This is implemented using BOOK_CATEGORY, whose primary key is the pair (book_id, category_id). This table also contains foreign keys to BOOK and CATEGORY.
+
+The relationship between ORDERS and BOOK is many-to-many. This is implemented using ORDER_ITEM. The table stores order_id, book_id, quantity, and unit_price. The attributes quantity and unit_price belong to the relationship because they describe the specific book inside a specific order.
+
+4. Relational Schema
+
+USERS(user_id, username, password_hash, full_name, role)
+PUBLISHER(publisher_id, publisher_name, contact_email)
+AUTHOR(author_id, author_name)
+CATEGORY(category_id, category_name)
+CUSTOMER(customer_id, full_name, email, phone, address)
+BOOK(book_id, title, isbn, price, stock_qty, publish_year, publisher_id)
+BOOK_AUTHOR(book_id, author_id)
+BOOK_CATEGORY(book_id, category_id)
+ORDERS(order_id, customer_id, order_date)
+ORDER_ITEM(order_id, book_id, quantity, unit_price)
+
+5. Normalization: Third Normal Form and BCNF
+
+The schema satisfies First Normal Form because every attribute contains atomic values. For example, author data is not stored as a repeated list inside the BOOK table. Instead, the many-to-many relationship between books and authors is represented by the BOOK_AUTHOR table. The same idea is used for categories and order items.
+
+The schema satisfies Second Normal Form because every non-key attribute depends on the whole primary key. In tables with a single-column primary key, such as BOOK and CUSTOMER, this condition is direct. In composite-key tables such as BOOK_AUTHOR and BOOK_CATEGORY, there are no extra non-key attributes. In ORDER_ITEM, quantity and unit_price depend on the complete pair (order_id, book_id), because they describe a specific book inside a specific order.
+
+The schema satisfies Third Normal Form because non-key attributes do not depend on other non-key attributes. For example, in BOOK, publisher information is not stored directly as publisher_name or contact_email. Only publisher_id is stored in BOOK, and the publisher details are kept in PUBLISHER. This avoids transitive dependency. Similarly, customer details are not repeated in ORDERS; only customer_id is stored there.
+
+The schema also satisfies Boyce-Codd Normal Form. For each meaningful functional dependency, the determinant is a candidate key. For example, in PUBLISHER, publisher_id determines publisher_name and contact_email, and publisher_name is unique. In AUTHOR, author_id determines author_name, and author_name is unique. In CATEGORY, category_id determines category_name, and category_name is unique. In BOOK, book_id determines all book attributes, and ISBN is also unique. In relationship tables, the composite primary keys identify each relationship instance. Therefore, the determinants are keys, so BCNF is satisfied.
+
+6. Web Application Discussion
+
+The web application is built with basic HTML forms and procedural PHP. Each module has pages for listing records, adding records, editing records, deleting records, and searching records. The application uses mysqli to communicate with MySQL. User input is processed through POST forms, especially for insert, update, and delete operations.
+
+Prepared statements are used in pages that receive user input. This protects the database from SQL injection because user values are passed separately from the SQL command. The order module uses transactions because an order affects multiple tables: ORDERS, ORDER_ITEM, and BOOK stock quantity. If one operation fails, the transaction can be rolled back so the database does not remain in an inconsistent state.
+
+The project includes a sales report page. The report shows total orders, total items sold, total revenue, recent orders, and best-selling books. This demonstrates SELECT queries with JOIN, GROUP BY, SUM, COUNT, and GROUP_CONCAT.
+
+7. Demonstration Flow
+
+During the exam discussion, the demonstration can start from the login page. After logging in, the dashboard shows links to Books, Customers, Orders, Authors, Categories, Publishers, and Reports. A good demonstration order is: add a publisher, add an author, add a category, add a book, add a customer, create an order, check that stock decreases, update or delete an order, and finally open the sales report.

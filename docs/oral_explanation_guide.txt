@@ -1,0 +1,23 @@
+Oral Explanation Guide
+
+Start from index.php. This page redirects the user to dashboard.php. If the user is not logged in, auth_check.php redirects the user to login.php.
+
+Then explain conn_inc.php. This file creates the mysqli connection using host, username, password, database name, and port. If the connection fails, the program stops and shows an error message.
+
+Then explain login_process.php. The page receives username and password from the login form using POST. It uses a prepared statement to search for the username. Then it uses password_verify to compare the typed password with the stored password hash. If the login is correct, it saves user_id, username, full_name, and role inside the session.
+
+Then explain dashboard.php. The dashboard counts records from the main tables and displays navigation links. It is the main menu of the application.
+
+For list pages, say: the page runs a SELECT query, receives the result with mysqli_query or mysqli_stmt_get_result, then prints rows inside an HTML table.
+
+For add pages, say: the form sends data with POST to the insert page. The insert page validates empty fields and then uses prepared statements to insert the data safely.
+
+For edit pages, say: the list page sends the selected id with POST to the form page. The form page reads the old data using a prepared statement, displays it inside the form, and the update page saves the changes.
+
+For delete pages, say: delete is done using POST. Before deleting, the program checks foreign-key relationships. For example, a publisher cannot be deleted if books still use that publisher.
+
+For orders, say: the order operation uses a transaction because it inserts into orders, inserts into order_item, and updates book stock. If any step fails, rollback protects the database.
+
+For reports, say: the report page uses aggregate SQL functions such as SUM and COUNT, and it joins orders, customers, order_item, books, and publishers.
+
+Short oral sentence: My project is an Online Bookstore Management System implemented using MySQL, procedural PHP, HTML forms, and mysqli. The schema has one-to-many relationships such as Publisher to Book and Customer to Orders, and many-to-many relationships such as Book to Author, Book to Category, and Orders to Book. The web application allows the user to manage records and create orders, while prepared statements protect user input and transactions protect order operations.
